@@ -96,6 +96,38 @@ dialog{border:0;border-radius:12px;padding:0;width:min(980px,94vw);background:va
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .count{font-family:"Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--gold);min-height:1.5em}.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:34px;color:var(--burg);line-height:1}
 .flake{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+/* tablets */
+@media (max-width:1100px){nav{padding:12px 24px}footer .row{padding:0 140px}.hero-text{left:48px}}
+/* phones */
+@media (max-width:760px){
+  body{font-size:18px}
+  nav{padding:10px 14px;gap:10px}nav .left{gap:0}nav img{height:30px}nav .rule{display:none}
+  nav .links{gap:8px}nav .links a:not(.btn){display:none}.pill{padding:7px 12px;font-size:15px}.pill span{display:none}nav .btn{padding:9px 14px;font-size:13px;letter-spacing:.08em;white-space:nowrap}
+  .hero{height:720px}
+  .hero .layer{min-width:720px;height:348px;background-size:720px 348px}
+  @keyframes drift-m{to{background-position:-720px bottom}}.mount{animation-name:drift-m}
+  .rails{bottom:79px;height:10px;background-size:100% 100%,24px 6px;background-position:0 0,0 4px}
+  .train{bottom:85px;width:560px;height:255px;animation-name:run-m;animation-duration:16s}
+  @keyframes run-m{from{transform:translateX(-600px)}to{transform:translateX(100vw)}}
+  .hero-text{left:20px;right:20px;top:26px;max-width:none}
+  .script{font-size:32px}.hero h1{font-size:40px}.hero p{font-size:18px;margin-bottom:18px}
+  .actions{gap:10px}.actions .btn{padding:12px 20px;font-size:14px}
+  .hint{right:auto;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;font-size:12px;padding:5px 12px}
+  section{padding:64px 18px}h2{font-size:40px}.label{font-size:13px}
+  .cards{gap:44px;margin-top:34px}.card{width:100%;max-width:320px}.arch{width:100%;height:auto;aspect-ratio:4/5}
+  .passport{padding:20px;justify-content:center;text-align:center}.passport>div:first-child{text-align:center!important}.passport .dots span{width:50px;height:50px}
+  .about{font-size:20px}.info{gap:30px}.info div{width:100%}
+  .steps{gap:18px;margin-top:34px}.step{width:100%;padding:24px 20px}
+  form{margin-top:30px}form .btn{width:100%;max-width:420px}
+  footer{height:auto}footer .row{flex-direction:column;padding:34px 20px 150px;height:auto;gap:16px;text-align:center}footer .row>div:last-child{text-align:center}
+  footer .fp{background-size:auto 120px,auto 120px;height:120px}
+  dialog{width:96vw}.dlg{padding:18px 12px 18px}.dlg h3{font-size:28px;padding:0 30px}.dlg p{font-size:16px;margin-bottom:12px}.close{right:8px;top:6px}
+  .catch{width:52px;height:52px}.note{font-size:30px}.bubble{font-size:15px;padding:5px 12px}
+  .chips{padding:20px 6px;gap:8px}.chip{font-size:17px;padding:9px 16px}
+  .dish-card{position:fixed;inset:0;z-index:10;flex-direction:column;padding:20px;background:rgba(20,14,10,.7)}.dish-card>img{width:110px;height:110px;margin:0 0 -22px}
+  .dish-card>div{max-width:340px;padding:30px 20px 20px;text-align:center}.dish-card h4{font-size:30px}.dish-card p{font-size:17px}.dish-card .btn{align-self:center}
+  .dish.seen::after{width:18px;height:18px;font-size:11px}
+}
 @media (prefers-reduced-motion:reduce){.train,.train span,.mount{animation:none}.train{transform:translateX(10vw)}html{scroll-behavior:auto}}
 </style>
 </head>
