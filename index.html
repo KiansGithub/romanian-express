@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Romanian Express – Christmas Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4ECDD;--paper:#FBF6EA;--burg:#6B1F2A;--red:#B01E2A;--navy:#1B2A56;--gold:#B8924A;--lgold:#E6C777;--ink:#2A1E1C;--muted:#7A6A5C}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.4}
+.label{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+h2{font-style:italic;font-weight:600;font-size:56px;color:var(--burg);margin:6px 0 10px;line-height:1.05;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+.btn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:16px;border:1.2px solid transparent;border-radius:999px;padding:14px 30px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(42,30,28,.22)}.btn:active{transform:translateY(0)}
+.btn.primary{background:var(--burg);color:var(--cream)}.btn.gold{background:var(--lgold);color:var(--navy)}.btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.btn:focus-visible,a:focus-visible,.chip:focus-visible,.hot:focus-visible{outline:3px solid var(--lgold);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:16px 56px;border-bottom:1px solid rgba(184,146,74,.4)}
+nav .left{display:flex;align-items:center;gap:30px}nav img{height:50px;display:block}nav .rule{width:1px;height:48px;background:var(--gold)}
+nav .links{display:flex;align-items:center;gap:30px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--burg)}
+.pill{display:flex;align-items:center;gap:9px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--burg);padding:9px 16px}
+.pill[aria-pressed=true]{background:var(--burg);color:var(--cream);border-color:var(--burg)}
+.stamps-mini{display:flex;gap:6px;align-items:center}.stamps-mini i{width:15px;height:15px;transform:rotate(45deg);border:1.5px solid var(--gold);display:block}.stamps-mini i.on{background:var(--red)}
+/* hero */
+.hero{position:relative;height:850px;background:var(--navy);overflow:hidden}
+.hero .layer{position:absolute;left:0;bottom:0;width:100%;min-width:1440px;height:696px;background-size:1440px 696px;background-repeat:repeat-x;background-position:left bottom}
+.sky{background-image:url(assets/sky.png)}.mount{background-image:url(assets/mountains.png);animation:drift 120s linear infinite}
+.snowg{background-image:url(assets/snow.png)}.pines{background-image:url(assets/pines.png);pointer-events:none}
+@keyframes drift{to{background-position:-1440px bottom}}
+.rails{position:absolute;left:0;right:0;bottom:158px;height:16px;background:linear-gradient(#4a4d59 0 7px,transparent 7px),repeating-linear-gradient(90deg,#6b4a35 0 20px,transparent 20px 36px);background-size:100% 100%,36px 9px;background-position:0 0,0 7px;background-repeat:no-repeat,repeat-x}
+.train{position:absolute;bottom:170px;left:0;width:1150px;height:524px;border:0;padding:0;background:url(assets/train.png) center/contain no-repeat;animation:run 26s linear infinite;will-change:transform}
+.train span{position:absolute;inset:0;animation:bob .42s ease-in-out infinite alternate}
+@keyframes run{from{transform:translateX(-1200px)}to{transform:translateX(100vw)}}
+@keyframes bob{to{transform:translateY(-2px)}}
+.train:hover{filter:brightness(1.08)}
+.hint{position:absolute;right:56px;bottom:24px;color:var(--navy);background:rgba(255,255,255,.8);border-radius:999px;padding:7px 16px}
+canvas#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-text{position:absolute;left:120px;top:52px;color:var(--cream);max-width:640px}
+.script{font-family:"Pinyon Script","Snell Roundhand",cursive;font-size:44px;color:var(--lgold);line-height:1.1}
+.hero h1{font-style:italic;font-weight:600;font-size:60px;line-height:1.04;margin:4px 0 12px}.hero p{font-size:22px;margin:0 0 24px}.actions{display:flex;gap:16px;flex-wrap:wrap}
+/* sections */
+section{padding:110px 40px;text-align:center}.gold{color:var(--gold)}.alt{background:var(--paper)}
+.divider{display:block;margin:0 auto 14px;height:44px}
+.cards{display:flex;justify-content:center;gap:72px;flex-wrap:wrap;margin-top:50px}
+.card{width:320px}.arch{width:320px;height:400px;border-radius:160px 160px 6px 6px;border:1.5px solid var(--gold);overflow:hidden;background:var(--navy) center/cover;position:relative;transition:transform .25s}
+.card:hover .arch{transform:translateY(-6px) rotate(-.6deg)}
+.arch.slot{background:var(--paper);border-style:dashed;display:grid;place-items:center;color:var(--muted);font-style:italic;padding:30px}
+.card h3{font-style:italic;font-weight:600;font-size:34px;color:var(--burg);margin:4px 0}.card p{margin:0 0 16px;font-size:19px}
+.stamp{position:absolute;right:14px;bottom:14px;width:92px;height:92px;border-radius:50%;border:3px double var(--red);color:var(--red);background:rgba(251,246,234,.92);display:grid;place-items:center;transform:rotate(-14deg) scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.stamp.on{transform:rotate(-14deg) scale(1)}.stamp b{font-family:"Barlow Condensed",sans-serif;letter-spacing:.12em;font-size:15px;line-height:1.05;text-transform:uppercase}
+.passport{margin:40px auto 0;max-width:760px;background:var(--burg);color:var(--cream);border-radius:10px;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid var(--lgold)}
+.passport .dots{display:flex;gap:18px}.passport .dots span{width:58px;height:58px;border-radius:50%;border:1.5px dashed var(--cream);display:grid;place-items:center;font-size:22px;color:var(--lgold);transition:all .4s}
+.passport .dots span.on{background:var(--lgold);color:var(--burg);border-style:solid;transform:scale(1.08)}
+.slotimg{max-width:1040px;height:520px;margin:30px auto;border:1px dashed var(--muted);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-style:italic;background:var(--cream)}
+.about{max-width:860px;margin:0 auto 40px;font-size:24px}.line{width:820px;max-width:100%;height:1px;background:var(--gold);margin:0 auto 50px}
+.train-photo{width:980px;max-width:100%;aspect-ratio:16/9;margin:0 auto 50px;border:1.5px dashed var(--gold);border-radius:10px;background:var(--cream);overflow:hidden}.train-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.info{display:flex;justify-content:center;gap:70px;flex-wrap:wrap}.info div{width:300px}.info h3{font-size:24px;color:var(--burg);margin:4px 0}.info p{margin:0;font-size:18px}
+.dia{width:28px;height:28px;background:var(--red);border:2px solid var(--gold);transform:rotate(45deg);margin:0 auto 18px}
+.steps{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:50px}
+.step{width:360px;background:var(--paper);border:1px dashed var(--gold);border-radius:10px;padding:32px 30px}.step .n{width:52px;height:52px;border-radius:50%;background:var(--burg);color:var(--lgold);display:grid;place-items:center;margin:0 auto 12px;font-size:22px}
+.step h3{font-style:italic;font-size:28px;color:var(--burg);margin:0 0 8px}.step p{margin:0;font-size:18px}
+form{display:flex;justify-content:center;gap:14px;margin:44px 0 10px;flex-wrap:wrap}
+input[type=email]{width:420px;max-width:100%;border:1px solid var(--gold);border-radius:999px;padding:13px 24px;font:italic 20px "Cormorant Garamond",serif;background:#fff;color:var(--ink)}
+.lock{color:var(--muted);font-style:italic;min-height:1.4em}
+.ticket{margin:34px auto 0;max-width:620px;position:relative;filter:drop-shadow(0 12px 22px rgba(42,30,28,.28));transition:transform .5s}
+.ticket img{width:100%;display:block;border-radius:4px}.ticket.won{transform:rotate(-2deg) scale(1.04)}
+.ticket .conf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg) scale(0);border:4px double var(--red);color:var(--red);background:rgba(251,246,234,.93);padding:10px 26px;font-size:30px;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.ticket.won .conf{transform:translate(-50%,-50%) rotate(-10deg) scale(1)}
+footer{position:relative;height:210px;background:var(--navy);color:var(--cream);overflow:hidden}
+footer .layer{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}footer .fm{bottom:14px;height:100px;background:url(assets/mountains-strip.png) left bottom/auto 100px repeat-x;opacity:.22}footer .fp{bottom:4px;height:185px;background:url(assets/pines-left.png) 10px bottom/auto 185px no-repeat,url(assets/pines-right.png) calc(100% - 10px) bottom/auto 185px no-repeat}footer .snowline{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22' viewBox='0 0 240 22'%3E%3Cpath d='M0 10 Q30 2 60 9 T120 8 T180 10 T240 9 V22 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") left bottom/240px 22px repeat-x}
+footer .row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:30px;padding:0 230px;height:170px}footer .row>div{flex:1}footer .row>div:nth-child(2){text-align:center}footer .row>div:last-child{text-align:right}footer .soc{display:flex;gap:14px;justify-content:center;margin-top:12px}
+footer .soc a{width:44px;height:44px;border-radius:50%;border:1.2px solid var(--lgold);display:grid;place-items:center;color:var(--lgold);transition:all .2s}footer .soc a:hover{background:var(--lgold);color:var(--navy)}footer .soc svg{width:22px;height:22px}
+/* carriage games */
+dialog{border:0;border-radius:12px;padding:0;width:min(980px,94vw);background:var(--paper);color:var(--ink)}dialog::backdrop{background:rgba(20,26,56,.78)}
+.dlg{padding:26px 30px 30px;text-align:center}.dlg h3{font-style:italic;font-size:38px;color:var(--burg);margin:0}.dlg p{margin:6px 0 16px}
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--navy);border:1.5px solid var(--gold)}
+.stage video,.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.catch{position:absolute;width:74px;height:74px;border:0;background:none;padding:6px;animation:float 13s linear forwards}.catch svg{width:100%;height:100%;filter:drop-shadow(0 0 8px rgba(255,236,170,.9))}
+@keyframes float{from{transform:translateX(0) rotate(0)}to{transform:translateX(-112vw) rotate(-200deg)}}
+.hot{position:absolute;width:11%;height:44%;border-radius:50% 50% 12px 12px;border:2px dashed rgba(255,255,255,.75);background:transparent;transform:translate(-50%,-50%)}
+.hot.done{border:2px solid var(--lgold);background:rgba(230,199,119,.22)}.note{position:absolute;font-size:44px;color:var(--lgold);pointer-events:none;animation:rise 1.6s ease-out forwards;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+
+.ytbox{position:absolute;left:12px;top:12px;width:260px;background:var(--paper);border:1.5px solid var(--gold);border-radius:10px;padding:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);display:none;z-index:5;text-align:left}.ytbox.on{display:block}
+.ytbox .label{font-size:12px;color:var(--gold);margin:0 0 6px 2px}.ytframe{width:244px;height:200px;border-radius:6px;overflow:hidden;background:#000}.ytframe iframe{width:100%;height:100%;border:0;display:block}
+.dish{position:absolute;border:0;background:transparent;border-radius:50%;cursor:pointer;transition:box-shadow .2s}.dish:hover,.dish:focus-visible{box-shadow:0 0 0 4px rgba(230,199,119,.9),0 0 26px rgba(230,199,119,.7)}.dish.seen::after{content:'\2713';position:absolute;right:6%;top:6%;width:30px;height:30px;border-radius:50%;background:var(--burg);color:var(--cream);display:grid;place-items:center;font-size:17px}
+.dish-card{position:absolute;inset:0;background:rgba(20,14,10,.55);display:flex;align-items:center;justify-content:center;gap:0;padding:4%}.dish-card[hidden]{display:none}.dish-card>img{flex:none;width:180px;height:180px;object-fit:contain;background:var(--paper);border-radius:50%;padding:1.2%;border:2px solid var(--gold);margin-right:-4%;position:relative;z-index:1;align-self:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.dish-card>div{background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:26px 30px 26px 7%;max-width:52%;text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.3)}.dish-card h4{font-style:italic;font-size:40px;color:var(--burg);margin:2px 0 6px}.dish-card p{font-size:18px;margin:0 0 14px}.dish-card .btn{align-self:flex-start;font-size:14px;padding:10px 20px}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:var(--paper);color:var(--burg);border:1.5px solid var(--gold);border-radius:14px;padding:8px 18px;font-style:italic;font-size:21px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.28);pointer-events:none;animation:pop .3s ease-out}
+@keyframes pop{from{transform:translate(-50%,-80%) scale(.6);opacity:0}}
+@keyframes rise{to{transform:translateY(-150px) rotate(14deg);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:36px 20px}.chip{border:1.5px solid var(--gold);border-radius:999px;background:#fff;padding:14px 26px;font-size:24px;font-style:italic;color:var(--ink)}
+.chip.yes{background:var(--burg);color:var(--cream);border-color:var(--burg)}.chip.no{animation:shake .35s;opacity:.45}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.count{font-family:"Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--gold);min-height:1.5em}.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:34px;color:var(--burg);line-height:1}
+.flake{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.train,.train span,.mount{animation:none}.train{transform:translateX(10vw)}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="left"><img src="assets/logo.png" alt="The Romanian Express"><span class="rule"></span></div>
+  <div class="links label">
+    <a href="#top">Home</a><a href="#experience">Experience</a><a href="#about">About us</a>
+    <button class="pill label" id="sound" aria-pressed="false">&#9834; <span>Sound off</span></button>
+    <a class="btn primary" href="#tickets" style="color:var(--cream)">Get free ticket</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="layer sky"></div><div class="layer mount"></div><div class="layer snowg"></div>
+  <div class="rails"></div>
+  <button class="train" id="train" aria-label="Blow the train whistle"><span></span></button>
+  <div class="layer pines"></div>
+  <canvas id="snow"></canvas>
+  <div class="hero-text">
+    <div class="script">Christmas Edition</div>
+    <h1>Where the tracks end,<br>traditions begin</h1>
+    <p>An immersive Romanian Christmas journey at V&amp;A East.<br>Step aboard a vintage train from London to Romania.</p>
+    <div class="actions"><a class="btn gold" href="#tickets" style="text-decoration:none">Get your free ticket</a><button class="btn ghost" id="play">Play the journey</button></div>
+  </div>
+  <div class="hint label">Click the train to blow the whistle</div>
+</header>
+
+<section id="experience">
+  <div class="label gold">Three carriages, one journey home</div>
+  <h2>The experience</h2>
+  <p style="max-width:640px;margin:0 auto">Step aboard each carriage and collect a stamp. Collect all three to unlock your free ticket.</p>
+  <div class="cards">
+    <article class="card"><div class="arch" style="background-image:url(assets/card1.jpg)"><div class="stamp" data-s="0"><b>Carriage<br>1<br>stamped</b></div></div>
+      <div class="label gold" style="margin-top:20px">Carriage 1</div><h3>The Journey</h3><p>Watch snowy mountains and villages pass the window, and catch five falling stars.</p><button class="btn primary" data-open="g1">Step aboard</button></article>
+    <article class="card"><div class="arch" style="background-image:url(assets/card2.jpg)"><div class="stamp" data-s="1"><b>Carriage<br>2<br>stamped</b></div></div>
+      <div class="label gold" style="margin-top:20px">Carriage 2</div><h3>The Carollers</h3><p>Stop in the village and wake each caroller to make them sing.</p><button class="btn primary" data-open="g2">Step aboard</button></article>
+    <article class="card"><div class="arch" style="background-image:url(assets/card3.jpg)"><div class="stamp" data-s="2"><b>Carriage<br>3<br>stamped</b></div></div>
+      <div class="label gold" style="margin-top:20px">Carriage 3</div><h3>Christmas Dinner</h3><p>Sit down at the table and tap each dish and drink to discover it.</p><button class="btn primary" data-open="g3">Step aboard</button></article>
+  </div>
+  <div class="passport" aria-live="polite"><div style="text-align:left"><div class="label" style="color:var(--lgold)">Your stamp card</div><div id="ptext" style="font-style:italic;font-size:24px">No stamps yet. Step aboard a carriage.</div></div>
+    <div class="dots"><span>1</span><span>2</span><span>3</span></div></div>
+</section>
+
+<section id="about" class="alt">
+  <div class="label gold">V&amp;A East presents</div><h2>About us</h2>
+  <p class="about">The Romanian Express is an immersive Christmas exhibition at V&amp;A East. Inside a vintage train, three carriages carry you from London to a snow-covered Romanian village, through moving window scenes, carols, storytelling and food. It is a journey about cultural identity, nostalgia and the feeling of coming home.</p>
+  <!-- Train installation image: when it's ready, save it as assets/train-installation.jpg and put this inside the box:
+       <img src="assets/train-installation.jpg" alt="The Romanian Express train installation at V&amp;A East"> -->
+  <div class="train-photo" aria-hidden="true"></div>
+  <div class="line"></div>
+  <div class="info">
+    <div><div class="label gold">Location</div><h3>V&amp;A East, Stratford</h3><p>Queen Elizabeth Olympic Park, London</p></div>
+    <div><div class="label gold">Dates and times</div><h3>18 Dec 2026 – 7 Jan 2027</h3><p>Daily 10:00–17:45, Fridays until 21:00.<br>Closed 24–26 December.</p></div>
+    <div><div class="label gold">Accessibility</div><h3>Step-free access</h3><p>Ramp and wide doors into every carriage, seating inside.<br>Relaxed sessions on Sunday mornings.</p></div>
+  </div>
+</section>
+
+<section id="tickets">
+  <div class="label gold">Admit one</div><h2>Get free tickets</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Enter your email</h3><p>Tell us where to send your ticket.</p></div>
+    <div class="step"><div class="n">2</div><h3>Verify your email</h3><p>Open the link we send you to confirm it's you.</p></div>
+    <div class="step"><div class="n">3</div><h3>Your free ticket is confirmed</h3><p>Your ticket arrives by email, ready to print or show on your phone.</p></div>
+  </div>
+  <form id="form"><label class="label" for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="your@email.com" required><button class="btn primary">Request ticket</button></form>
+  <div class="lock" id="lock"></div>
+  <div class="ticket" id="ticket"><img src="assets/ticket.png" alt="Illustrated ticket: The Romanian Express, admit one, London to Romania, 18 December 2026"><div class="conf label">Confirmed</div></div>
+</section>
+
+<footer>
+  <div class="layer fm"></div><div class="layer snowline"></div><div class="layer fp"></div>
+  <div class="row"><div style="font-size:30px;font-weight:600">V&amp;A East</div>
+    <div><div class="label" style="color:var(--lgold)">Social media</div><div class="soc"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3h2.6c.2 2 1.4 3.500 3.400 3.800v2.700c-1.300 0-2.500-.4-3.400-1v6.300a5.300 5.300 0 1 1-5.300-5.300c.3 0 .6 0 .9.100v2.800a2.600 2.600 0 1 0 1.800 2.400z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.200v5.600l5-2.800z" fill="currentColor"/></svg></a></div></div>
+    <div style="font-style:italic">Where the tracks end, traditions begin</div></div>
+</footer>
+
+<dialog id="g1"><div class="dlg"><button class="close" aria-label="Close">&times;</button><div class="label gold">Carriage 1</div><h3>The Journey</h3><p>Catch five stars as they fly past the window.</p>
+  <div class="stage" id="s1"><video src="assets/journey.mp4" muted loop playsinline></video></div><div class="count label" id="c1">0 of 5 stars</div></div></dialog>
+<dialog id="g2"><div class="dlg"><button class="close" aria-label="Close">&times;</button><div class="label gold">Carriage 2</div><h3>The Carollers</h3><p>Tap each of the four carollers to make them sing.</p>
+  <div class="stage" id="s2"><div class="ytbox" id="ytbox"><div class="label" id="ytlabel">Now singing</div><div class="ytframe"><div id="ytplayer"></div></div></div><img src="assets/carollers.jpg" alt="Four carollers singing in a snowy Romanian village"></div><div class="count label" id="c2">0 of 4 carollers singing</div></div></dialog>
+<dialog id="g3"><div class="dlg"><button class="close" aria-label="Close">&times;</button><div class="label gold">Carriage 3</div><h3>Christmas Dinner</h3><p>Tap each dish and drink on the table to discover it.</p>
+  <div class="stage" id="s3"><img src="assets/table.jpg" alt="A Romanian Christmas dinner table seen from above"><div class="dish-card" id="dishcard" hidden><img alt=""><div><div class="label gold" id="dc-label"></div><h4 id="dc-title"></h4><p id="dc-text"></p><button class="btn primary" id="dc-close">Back to the table</button></div></div></div><div class="count label" id="c3">0 of 6 discovered</div></div></dialog>
+<audio id="carol" src="assets/carol.mp3" loop preload="none"></audio>
+
+<script>
+/* ---------- sound: everything is synthesised in the browser, so no audio files are needed.
+   To play a real carol, save a recording as assets/carol.mp3 and it is used instead of the chime tune. */
+let AC=null,master=null,soundOn=false,chugTimer=null,tuneTimer=null,carolOK=false;
+const carol=document.getElementById('carol');carol.addEventListener('canplay',()=>carolOK=true);carol.addEventListener('error',()=>carolOK=false);
+function ctx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.7;master.connect(AC.destination);}if(AC.state==='suspended')AC.resume();return AC;}
+function bell(f,when=0,vol=.22,len=1.8){if(!soundOn)return;const a=ctx(),t=a.currentTime+when;[[1,1],[2.76,.45],[5.4,.22],[8.93,.1]].forEach(([m,g])=>{const o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(vol*g,t);v.gain.exponentialRampToValueAtTime(.0005,t+len/m**.5);o.connect(v).connect(master);o.start(t);o.stop(t+len);});}
+function noise(dur){const a=ctx(),b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s;}
+function sleigh(when=0){if(!soundOn)return;const a=ctx();for(let k=0;k<3;k++){const t=a.currentTime+when+k*.07,s=noise(.09),f=a.createBiquadFilter(),v=a.createGain();f.type='bandpass';f.frequency.value=6200+k*500;f.Q.value=9;v.gain.setValueAtTime(.16,t);v.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(f).connect(v).connect(master);s.start(t);}}
+function chug(strong){if(!soundOn||window.carolPlaying)return;const a=ctx(),t=a.currentTime,s=noise(.16),f=a.createBiquadFilter(),v=a.createGain();f.type='bandpass';f.frequency.value=strong?260:190;f.Q.value=1.1;v.gain.setValueAtTime(strong?.2:.11,t);v.gain.exponentialRampToValueAtTime(.001,t+.15);s.connect(f).connect(v).connect(master);s.start(t);}
+function whistle(){if(!soundOn)return;const a=ctx(),t=a.currentTime,v=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=2300;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.2,t+.08);v.gain.setValueAtTime(.2,t+.7);v.gain.linearRampToValueAtTime(0,t+1.15);
+  [587,698,880].forEach(fr=>{const o=a.createOscillator();o.type='square';o.frequency.setValueAtTime(fr*.97,t);o.frequency.linearRampToValueAtTime(fr,t+.12);o.connect(f);o.start(t);o.stop(t+1.2);});const s=noise(1.2),nf=a.createBiquadFilter(),nv=a.createGain();nf.type='highpass';nf.frequency.value=3000;nv.gain.value=.05;s.connect(nf).connect(nv).connect(v);s.start(t);f.connect(v).connect(master);}
+/* ---------- background music: "O, brad frumos" (the traditional tune, also known as O Tannenbaum) on a soft piano.
+   To use a recording instead, save it as assets/carol.mp3 and it plays in place of this. */
+function piano(f,when,dur,vol){if(!soundOn)return;const a=ctx(),t=a.currentTime+when,lp=a.createBiquadFilter(),g=a.createGain();
+  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*9),t);lp.frequency.exponentialRampToValueAtTime(Math.max(400,f*2),t+dur+.8);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(vol*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0004,t+dur+1.4);
+  [[1,1,'triangle'],[2,.45,'sine'],[3,.18,'sine'],[4,.08,'sine']].forEach(([m,amp,type])=>{const o=a.createOscillator(),og=a.createGain();o.type=type;o.frequency.value=f*m*(1+(m-1)*.0007);og.gain.value=amp;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+1.6);});
+  lp.connect(g).connect(master);}
+const N={D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,G2:98,D3:146.83,C3:130.81,A2:110,E3:164.81,B2:123.47};
+const PHRASE_A=[['D4',1],['G4',.75],['G4',.25],['G4',1.5],['A4',.5],['B4',.75],['B4',.25],['B4',1.5],['B4',.5],['A4',.5],['B4',.5],['C5',1],['Fs4',1],['A4',1],['G4',2]];
+const PHRASE_B=[['D5',.5],['D5',.5],['B4',.5],['E5',1.5],['D5',.5],['D5',.5],['C5',.5],['C5',1.5],['C5',.5],['C5',.5],['A4',.5],['D5',1.5],['C5',.5],['C5',.5],['B4',.5],['B4',1.5]];
+const MELODY=PHRASE_A.concat(PHRASE_B,PHRASE_A);
+const BASS=[['G2',3],['G2',3],['G2',3],['D3',3],['G2',3],  ['G2',2],['C3',2],['A2',2],['D3',2], ['G2',3],['G2',3],['G2',3],['D3',3],['G2',3]];
+const BEAT=.6;
+function playCarolPiano(){let b=0;MELODY.forEach(([n,d])=>{piano(N[n],b*BEAT,d*BEAT,.16);b+=d;});let c=1;BASS.forEach(([n,d])=>{piano(N[n],c*BEAT,d*BEAT*.9,.07);piano(N[n]*1.5,c*BEAT+.02,d*BEAT*.9,.035);c+=d;});return b;}
+function startTune(){stopTune();if(carolOK){carol.volume=.45;carol.play().catch(()=>{});return;}const len=playCarolPiano();tuneTimer=setInterval(playCarolPiano,(len*BEAT+2.4)*1000);}
+function stopTune(){clearInterval(tuneTimer);carol.pause();}
+function setSound(on){soundOn=on;const b=document.getElementById('sound');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Sound on':'Sound off';
+  clearInterval(chugTimer);if(on){ctx();carol.load();let n=0;chugTimer=setInterval(()=>{if(!document.hidden)chug(n++%4===0)},210);setTimeout(startTune,350);sleigh();}else stopTune();}
+document.getElementById('sound').onclick=()=>setSound(!soundOn);
+document.getElementById('play').onclick=()=>{setSound(true);whistle();document.getElementById('experience').scrollIntoView();};
+document.getElementById('train').onclick=()=>{if(!soundOn)setSound(true);whistle();};
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('mouseenter',()=>bell(1568,0,.05,.6)));
+
+
+/* ---------- YOUR YOUTUBE CAROLS: paste each video link between the quotes.
+   start and end are in seconds (for example 1:05 = 65). end:0 plays to the end of the video.
+   Each caroller then plays that video in a small window. Leave a link empty to use an mp3 or the bell placeholder. */
+const USE_YOUTUBE=false; // audio files only. Set to true to use the YouTube links below instead.
+/* Crop each audio file to its chorus: start and end in seconds (1:05 = 65). end:0 plays to the end. */
+const CAROL_AUDIO=[{start:0,end:0},{start:0,end:0},{start:0,end:0},{start:0,end:0}];
+const CAROL_VIDEOS=[
+  {link:'https://www.youtube.com/watch?v=zafm9atm9dk', start:0, end:0},   // 1st caroller: Domn, Domn sa-naltam
+  {link:'https://www.youtube.com/watch?v=jWZX-yZD0DE', start:0, end:0},   // 2nd caroller: O, ce veste minunata
+  {link:'https://www.youtube.com/watch?v=TAcp6ynMJj4', start:0, end:0},   // 3rd caroller: Colindam, colindam
+  {link:'https://www.youtube.com/watch?v=dVVQsdhICic', start:0, end:0}    // 4th caroller: Sculati, gazde (the link below is still the old O, brad frumos video)
+];
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'');}
+let yt=null,ytReady=null;
+function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytplayer',{width:244,height:200,playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin},events:{onReady:()=>res(yt),onStateChange:e=>{if(e.data===0){window.carolPlaying=false;document.getElementById('ytbox').classList.remove('on');}}}});};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);});return ytReady;}
+/* ---------- the four carols. Each caroller plays its own recording from assets/carols/.
+   If that file is missing, a placeholder bell sound plays instead (the O, brad frumos melody is the
+   traditional public-domain tune; the other three placeholders are simple chimes, not the carols). */
+const CAROLLERS=[[36,62,'Domn, Domn să-nălțăm','assets/carols/1-domn-domn-sa-naltam.mp3',()=>chime(523)],
+ [47,63,'O, ce veste minunată','assets/carols/2-o-ce-veste-minunata.mp3',()=>chime(659)],
+ [57,63,'Colindăm, colindăm','assets/carols/3-colindam-colindam.mp3',()=>chime(587)],
+ [67,67,'Sculați, gazde','assets/carols/4-sculati-gazde.mp3',()=>chime(698)]];
+let carolAudio=null,carolTimers=[];
+function stopCarol(){if(carolAudio){carolAudio.pause();carolAudio=null;}if(yt&&yt.stopVideo)yt.stopVideo();const yb=document.getElementById('ytbox');if(yb)yb.classList.remove('on');carolTimers.forEach(clearTimeout);carolTimers=[];window.carolPlaying=false;}
+function endSoon(ms){carolTimers.push(setTimeout(()=>{window.carolPlaying=false;},ms));}
+function chime(base){[0,4,7,12].forEach((s,k)=>bell(base*Math.pow(2,s/12),k*.22,.2,1.8));endSoon(2200);}
+function tannenbaum(){const N=[[293.66,1],[392,.75],[392,.25],[392,1.5],[440,.5],[493.88,.75],[493.88,.25],[493.88,1.5],[493.88,.5],[440,.5],[493.88,.5],[523.25,1],[369.99,1],[440,1],[392,2]];
+  let b=0;N.forEach(([f,d])=>{bell(f,b*.5,.22,Math.max(.9,d*.9));b+=d;});endSoon(b*500+600);}
+function singCarol(i){stopCarol();stopTune();window.carolPlaying=true;const v=CAROL_VIDEOS[i],id=USE_YOUTUBE?ytId(v.link):'';
+  if(id){document.getElementById('ytlabel').textContent='\u266A Now singing: '+CAROLLERS[i][2];document.getElementById('ytbox').classList.add('on');loadYT().then(p=>{const o={videoId:id,startSeconds:v.start||0};if(v.end)o.endSeconds=v.end;p.loadVideoById(o);p.setVolume(90);});return;}
+  const c=CAROLLERS[i],a=new Audio(c[3]+'?v='+Date.now());carolAudio=a;a.volume=.85;let fell=false;
+  const fallback=()=>{if(fell||carolAudio!==a)return;fell=true;carolAudio=null;c[4]();};
+  const cr=CAROL_AUDIO[i]||{};a.addEventListener('error',fallback);a.addEventListener('ended',()=>{window.carolPlaying=false;});
+  a.addEventListener('loadedmetadata',()=>{if(cr.start)a.currentTime=cr.start;},{once:true});
+  a.addEventListener('timeupdate',()=>{if(cr.end&&a.currentTime>=cr.end){a.pause();window.carolPlaying=false;}});a.play().catch(fallback);}
+
+/* ---------- snow in the hero */
+const cv=document.getElementById('snow'),g=cv.getContext('2d');let fl=[];
+function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;fl=Array.from({length:Math.round(cv.width/11)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.6,s:.3+Math.random()*.9}));}
+size();addEventListener('resize',size);const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(){g.clearRect(0,0,cv.width,cv.height);g.fillStyle='rgba(255,255,255,.9)';for(const f of fl){if(!still){f.y+=f.s;f.x-=f.s*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width;}if(f.x<-5)f.x=cv.width+5;}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();}requestAnimationFrame(loop);})();
+
+/* ---------- the stamp game */
+const got=[false,false,false];
+function award(i){if(got[i])return;got[i]=true;document.querySelector(`.stamp[data-s="${i}"]`).classList.add('on');document.querySelectorAll('.passport .dots span')[i].classList.add('on');
+  [784,988,1175].forEach((f,k)=>bell(f,k*.14,.2));sleigh(.1);const n=got.filter(Boolean).length;
+  document.getElementById('ptext').textContent=n<3?`${n} of 3 stamps. ${3-n} to go.`:'All three stamps collected. Your ticket is unlocked!';if(n===3)win();}
+function win(){[523,659,784,1047,1319].forEach((f,k)=>bell(f,k*.16,.22,2.4));whistle();for(let i=0;i<70;i++){const s=document.createElement('div');s.className='flake';s.textContent=i%4?'❄':'✦';s.style.left=Math.random()*100+'vw';s.style.color=i%4?'#fff':'#E6C777';s.style.fontSize=14+Math.random()*22+'px';s.style.animationDuration=3+Math.random()*4+'s';s.style.textShadow='0 0 6px rgba(27,42,86,.5)';document.body.appendChild(s);setTimeout(()=>s.remove(),7200);}
+  document.getElementById('lock').textContent='Stamp card complete. Enter your email to claim your ticket.';setTimeout(()=>document.getElementById('tickets').scrollIntoView(),1500);}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=document.getElementById(b.dataset.open);d.showModal();sleigh();start[b.dataset.open]();});
+document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('close',()=>{clearInterval(starTimer);stopCarol();if(soundOn&&d.id==='g2')startTune();const v=d.querySelector('video');if(v)v.pause();});});
+let starTimer=null;const STAR='<svg viewBox="0 0 40 40"><path d="M20 1l4.6 13.2L38 15l-10.7 8 3.9 13L20 28.2 8.8 36l3.9-13L2 15l13.4-.8z" fill="#E6C777" stroke="#fff" stroke-width="1.5"/></svg>';
+const start={
+ g1(){const st=document.getElementById('s1'),c=document.getElementById('c1');st.querySelector('video').play().catch(()=>{});let n=0;c.textContent=got[0]?'Stamp collected':'0 of 5 stars';clearInterval(starTimer);if(got[0])return;
+   const spawn=()=>{const b=document.createElement('button');b.className='catch';b.innerHTML=STAR;b.setAttribute('aria-label','Catch the star');b.style.right='-60px';b.style.top=8+Math.random()*62+'%';b.onclick=()=>{b.remove();n++;bell(880+n*120,0,.2,1);c.textContent=`${n} of 5 stars`;if(n>=5){clearInterval(starTimer);c.textContent='Stamp collected';award(0);}};b.addEventListener('animationend',()=>b.remove());st.appendChild(b);};spawn();starTimer=setInterval(spawn,1800);},
+ g2(){const st=document.getElementById('s2'),c=document.getElementById('c2');st.querySelectorAll('.hot,.note,.bubble').forEach(e=>e.remove());let n=0;c.textContent=got[1]?'Stamp collected':'0 of 4 carollers singing';
+   CAROLLERS.forEach(([x,y,title],i)=>{const h=document.createElement('button');h.className='hot';h.style.left=x+'%';h.style.top=y+'%';h.setAttribute('aria-label','Caroller '+(i+1)+' sings '+title);
+     h.onclick=()=>{if(!soundOn)setSound(true);singCarol(i);st.querySelectorAll('.bubble').forEach(e=>e.remove());const bb=document.createElement('span');bb.className='bubble';bb.textContent='♪ '+title;bb.style.left=x+'%';bb.style.top=(y-24)+'%';st.appendChild(bb);
+       const nt=document.createElement('span');nt.className='note';nt.textContent='♪';nt.style.left=(x+3)+'%';nt.style.top=(y-20)+'%';st.appendChild(nt);setTimeout(()=>nt.remove(),1600);
+       if(!h.classList.contains('done')){h.classList.add('done');n++;c.textContent=`${n} of 4 carollers singing`;if(n===4){c.textContent='Stamp collected';setTimeout(()=>award(1),900);}}};st.appendChild(h);});},
+ g3(){const st=document.getElementById('s3'),c=document.getElementById('c3'),card=document.getElementById('dishcard');st.querySelectorAll('.dish').forEach(e=>e.remove());card.hidden=true;const seen=new Set();c.textContent=got[2]?'Stamp collected':'0 of 6 discovered';
+   const DISHES=[['Sarmale','Sarmale','Main dish','Cabbage leaves rolled around minced pork and rice, slow-cooked for hours. The heart of the Romanian Christmas table, served with m\u0103m\u0103lig\u0103 and sour cream.',[594,212,309,313]],
+     ['Salata_de_boeuf','Salat\u0103 de boeuf','Salad','A festive salad of boiled vegetables, pickles and meat, mixed with mayonnaise and decorated on top. No Christmas or New Year table is complete without it.',[1023,212,310,313]],
+     ['Mamaliga','M\u0103m\u0103lig\u0103','Side','A golden maize porridge, set firm and cut into slices. Eaten with sarmale, crumbled br\u00E2nz\u0103 (cheese) and sm\u00E2nt\u00E2n\u0103 (sour cream).',[609,562,307,308]],
+     ['Cozonac','Cozonac','Sweet bread','A soft sweet bread baked for Christmas, rolled with a swirl of walnuts and cocoa. Every family has its own recipe.',[1007,559,311,313]],
+     ['Vin_fiert','Vin fiert','Drink','Mulled wine, warmed with cinnamon, cloves and orange. A cosy winter drink for cold December evenings.',[817,485,161,133]],
+     ['Tuica','\u021Auic\u0103','Drink','A traditional plum brandy, offered to guests and to the carollers who come singing at the door.',[990,462,104,106]]];
+   const close=()=>{card.hidden=true;};document.getElementById('dc-close').onclick=close;card.onclick=e=>{if(e.target===card)close();};
+   DISHES.forEach(([k,title,label,text,b])=>{const h=document.createElement('button');h.className='dish';h.setAttribute('aria-label',title);h.style.left=b[0]/19.2+'%';h.style.top=b[1]/10.8+'%';h.style.width=b[2]/19.2+'%';h.style.height=b[3]/10.8+'%';
+     h.onclick=()=>{card.querySelector('img').src='assets/dishes/'+k+'.png';card.querySelector('img').alt=title;document.getElementById('dc-label').textContent=label;document.getElementById('dc-title').textContent=title;document.getElementById('dc-text').textContent=text;card.hidden=false;bell(784,0,.18,1.2);bell(1175,.12,.1,1);
+       if(!seen.has(k)){seen.add(k);h.classList.add('seen');c.textContent=`${seen.size} of 6 discovered`;if(seen.size===6){c.textContent='Stamp collected';setTimeout(()=>award(2),600);}}};st.insertBefore(h,card);});}
+};
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const done=got.every(Boolean),l=document.getElementById('lock');
+  if(!done){l.textContent=`Collect all three stamps first (${got.filter(Boolean).length} of 3 so far).`;document.getElementById('experience').scrollIntoView();return;}
+  document.getElementById('ticket').classList.add('won');l.textContent='Your free ticket is confirmed.';[784,988,1175,1568].forEach((f,k)=>bell(f,k*.13,.22,2));};
+</script>
+</body>
+</html>
