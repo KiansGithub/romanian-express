@@ -97,6 +97,15 @@ dialog{border:0;border-radius:12px;padding:0;width:min(980px,94vw);background:va
 .count{font-family:"Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--gold);min-height:1.5em}.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:34px;color:var(--burg);line-height:1}
 .flake{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 /* tablets */
+/* merch */
+.merch{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;max-width:1320px;margin:50px auto 0}
+.item{text-align:center}.item .ph{position:relative;aspect-ratio:4/5;border-radius:120px 120px 6px 6px;overflow:hidden;border:1.5px solid var(--gold);background:var(--cream)}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .6s}
+.item .ph img.prod{object-fit:contain;opacity:0;background:var(--cream)}
+.item:hover .ph img.model,.item:focus-within .ph img.model{transform:scale(1.04)}.item:hover .ph img.prod,.item:focus-within .ph img.prod{opacity:1}
+.item h3{font-style:italic;font-weight:600;font-size:28px;color:var(--burg);margin:4px 0}.item p{margin:0;font-size:17px}
+@media (max-width:1100px){.merch{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.merch{grid-template-columns:repeat(2,1fr);gap:22px}.item h3{font-size:22px}.item p{font-size:15px}}
 @media (max-width:1100px){nav{padding:12px 24px}footer .row{padding:0 140px}.hero-text{left:48px}}
 /* phones */
 @media (max-width:760px){
@@ -135,7 +144,7 @@ dialog{border:0;border-radius:12px;padding:0;width:min(980px,94vw);background:va
 <nav aria-label="Main">
   <div class="left"><img src="assets/logo.png" alt="The Romanian Express"><span class="rule"></span></div>
   <div class="links label">
-    <a href="#top">Home</a><a href="#experience">Experience</a><a href="#about">About us</a>
+    <a href="#top">Home</a><a href="#experience">Experience</a><a href="#about">About us</a><a href="#merch">Merch</a>
     <button class="pill label" id="sound" aria-pressed="false">&#9834; <span>Sound off</span></button>
     <a class="btn primary" href="#tickets" style="color:var(--cream)">Get free ticket</a>
   </div>
@@ -196,6 +205,23 @@ dialog{border:0;border-radius:12px;padding:0;width:min(980px,94vw);background:va
   <form id="form"><label class="label" for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="your@email.com" required><button class="btn primary">Request ticket</button></form>
   <div class="lock" id="lock"></div>
   <div class="ticket" id="ticket"><img src="assets/ticket.png" alt="Illustrated ticket: The Romanian Express, admit one, London to Romania, 18 December 2026"><div class="conf label">Confirmed</div></div>
+</section>
+
+<section id="merch" class="alt">
+  <div class="label gold">Take the journey home</div><h2>Merch</h2>
+  <p style="max-width:640px;margin:0 auto">The Christmas Edition collection, stitched with Romanian cross-stitch motifs. Hover over or tap a piece to see it up close.</p>
+  <div class="merch">
+    <article class="item" tabindex="0"><div class="ph"><img class="model" src="assets/merch/jumper-model.jpg" alt="Jumper from The Romanian Express Christmas collection, worn or held by a model" loading="lazy"><img class="prod" src="assets/merch/jumper-product.png" alt="" loading="lazy"></div>
+      <div class="label gold" style="margin-top:18px">Jumper</div><h3>Embroidered yoke</h3><p>Cream knit with a cross-stitch neckline and cuffs, and the gold logo across the chest.</p></article>
+    <article class="item" tabindex="0"><div class="ph"><img class="model" src="assets/merch/santa-hat-model.jpg" alt="Santa hat from The Romanian Express Christmas collection, worn or held by a model" loading="lazy"><img class="prod" src="assets/merch/santa-hat-product.png" alt="" loading="lazy"></div>
+      <div class="label gold" style="margin-top:18px">Santa hat</div><h3>Embroidered trim</h3><p>Red velvet with a cream cuff, a cross-stitch band and a woven logo label.</p></article>
+    <article class="item" tabindex="0"><div class="ph"><img class="model" src="assets/merch/bauble-model.jpg" alt="Bauble from The Romanian Express Christmas collection, worn or held by a model" loading="lazy"><img class="prod" src="assets/merch/bauble-product.png" alt="" loading="lazy"></div>
+      <div class="label gold" style="margin-top:18px">Bauble</div><h3>Embroidered crest</h3><p>Red and cream, with a gold cap, a red bow and the round logo crest.</p></article>
+    <article class="item" tabindex="0"><div class="ph"><img class="model" src="assets/merch/mug-model.jpg" alt="Mug from The Romanian Express Christmas collection, worn or held by a model" loading="lazy"><img class="prod" src="assets/merch/mug-product.png" alt="" loading="lazy"></div>
+      <div class="label gold" style="margin-top:18px">Mug</div><h3>Cross-stitch motif</h3><p>Cream ceramic with a red rim and handle, cross-stitch stars and the gold logo.</p></article>
+    <article class="item" tabindex="0"><div class="ph"><img class="model" src="assets/merch/tote-bag-model.jpg" alt="Tote bag from The Romanian Express Christmas collection, worn or held by a model" loading="lazy"><img class="prod" src="assets/merch/tote-bag-product.png" alt="" loading="lazy"></div>
+      <div class="label gold" style="margin-top:18px">Tote bag</div><h3>Embroidered canvas</h3><p>Cream canvas with red handles, embroidered bands and the gold logo.</p></article>
+  </div>
 </section>
 
 <footer>

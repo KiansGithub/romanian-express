@@ -34,6 +34,7 @@
 <div class="hint" id="hint">Drag to look around · scroll or pinch to zoom</div>
 <nav class="views" id="views">
   <button data-view="outside" class="on">Outside</button>
+  <button data-view="map">Journey map</button>
   <button data-view="loco">Locomotive</button>
   <button data-view="c1">Carriage 1 · The Journey</button>
   <button data-view="c2">Carriage 2 · The Carollers</button>
@@ -111,6 +112,7 @@ loader.load('assets/train3d/romanian-express-train.glb', (gltf) => {
   };
   preset('outside', 'Cam outside', 26, 38);
   preset('loco', 'Cam loco', 12, 40);
+  preset('map', 'Cam map', 4.2, 42);
   preset('c1', 'Cam carriage 1', 1.2, 70);
   preset('c2', 'Cam carriage 2', 1.2, 70);
   preset('c3', 'Cam carriage 3', 1.2, 70);
@@ -123,7 +125,7 @@ loader.load('assets/train3d/romanian-express-train.glb', (gltf) => {
 // smooth move between views
 let anim = null;
 function fit(v, key) {
-  if (!['outside', 'loco', 'above'].includes(key)) return v;
+  if (!['outside', 'loco', 'above', 'map'].includes(key)) return v;
   const a = innerWidth / innerHeight, f = a < 1.6 ? Math.pow(1.6 / a, 0.85) : 1;
   return { ...v, pos: v.target.clone().add(v.pos.clone().sub(v.target).multiplyScalar(f)) };
 }
@@ -131,7 +133,7 @@ function go(key) {
   const v = fit(V[key], key); if (!v) return;
   anim = { t: 0, fromPos: camera.position.clone(), fromTgt: controls.target.clone(), fromFov: camera.fov, v };
   document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === key));
-  document.getElementById('hint').textContent = key === 'outside' || key === 'loco'
+  document.getElementById('hint').textContent = ['outside', 'loco', 'map'].includes(key)
     ? 'Drag to look around · scroll or pinch to zoom'
     : 'Drag to look around the carriage · scroll to move closer';
   film.play().catch(() => {});
