@@ -231,7 +231,9 @@ function piano(f,when,dur,vol){if(!soundOn)return;const a=ctx(),t=a.currentTime+
   lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*9),t);lp.frequency.exponentialRampToValueAtTime(Math.max(400,f*2),t+dur+.8);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(vol*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0004,t+dur+1.4);
   [[1,1,'triangle'],[2,.45,'sine'],[3,.18,'sine'],[4,.08,'sine']].forEach(([m,amp,type])=>{const o=a.createOscillator(),og=a.createGain();o.type=type;o.frequency.value=f*m*(1+(m-1)*.0007);og.gain.value=amp;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+1.6);});
-  lp.connect(g).connect(master);}
+  lp.connect(g).connect(tuneBus());}
+// the background tune has its own volume knob, so it can be silenced at once when a carol starts
+let tuneGain=null;function tuneBus(){const a=ctx();if(!tuneGain){tuneGain=a.createGain();tuneGain.gain.value=1;tuneGain.connect(master);}return tuneGain;}
 const N={D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,G2:98,D3:146.83,C3:130.81,A2:110,E3:164.81,B2:123.47};
 const PHRASE_A=[['D4',1],['G4',.75],['G4',.25],['G4',1.5],['A4',.5],['B4',.75],['B4',.25],['B4',1.5],['B4',.5],['A4',.5],['B4',.5],['C5',1],['Fs4',1],['A4',1],['G4',2]];
 const PHRASE_B=[['D5',.5],['D5',.5],['B4',.5],['E5',1.5],['D5',.5],['D5',.5],['C5',.5],['C5',1.5],['C5',.5],['C5',.5],['A4',.5],['D5',1.5],['C5',.5],['C5',.5],['B4',.5],['B4',1.5]];
@@ -240,7 +242,7 @@ const BASS=[['G2',3],['G2',3],['G2',3],['D3',3],['G2',3],  ['G2',2],['C3',2],['A
 const BEAT=.6;
 function playCarolPiano(){let b=0;MELODY.forEach(([n,d])=>{piano(N[n],b*BEAT,d*BEAT,.16);b+=d;});let c=1;BASS.forEach(([n,d])=>{piano(N[n],c*BEAT,d*BEAT*.9,.07);piano(N[n]*1.5,c*BEAT+.02,d*BEAT*.9,.035);c+=d;});return b;}
 function startTune(){stopTune();if(carolOK){carol.volume=.45;carol.play().catch(()=>{});return;}const len=playCarolPiano();tuneTimer=setInterval(playCarolPiano,(len*BEAT+2.4)*1000);}
-function stopTune(){clearInterval(tuneTimer);carol.pause();}
+function stopTune(){clearInterval(tuneTimer);carol.pause();if(tuneGain&&AC){const t=AC.currentTime;tuneGain.gain.cancelScheduledValues(t);tuneGain.gain.setValueAtTime(tuneGain.gain.value,t);tuneGain.gain.linearRampToValueAtTime(0,t+.15);const old=tuneGain;tuneGain=null;setTimeout(()=>old.disconnect(),300);}}
 function setSound(on){soundOn=on;const b=document.getElementById('sound');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Sound on':'Sound off';
   clearInterval(chugTimer);if(on){ctx();carol.load();let n=0;chugTimer=setInterval(()=>{if(!document.hidden)chug(n++%4===0)},210);setTimeout(startTune,350);sleigh();}else stopTune();}
 document.getElementById('sound').onclick=()=>setSound(!soundOn);

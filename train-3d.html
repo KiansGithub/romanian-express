@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Romanian Express – 3D train</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F4ECDD;--paper:#FBF6EA;--burg:#6B1F2A;--red:#B01E2A;--navy:#1B2A56;--gold:#B8924A;--lgold:#E6C777;--ink:#2A1E1C}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--navy);color:var(--paper);overflow:hidden;font-family:"Barlow Condensed",sans-serif}
+  canvas{display:block;touch-action:none}
+  header{position:fixed;top:0;left:0;right:0;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+  header h1{margin:0;font:600 italic 28px/1 "Cormorant Garamond",serif;color:var(--paper);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  header a{pointer-events:auto;color:var(--lgold);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+  .views{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+         background:rgba(27,42,86,.82);backdrop-filter:blur(6px);padding:8px;border-radius:14px;border:1px solid rgba(230,199,119,.4);max-width:calc(100% - 32px)}
+  .views button{font:500 16px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:transparent;
+         border:1px solid transparent;border-radius:9px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+  .views button:hover{border-color:rgba(230,199,119,.5)}
+  .views button.on{background:var(--red);border-color:var(--lgold)}
+  .views .sep{width:1px;background:rgba(230,199,119,.35);margin:4px 2px}
+  .hint{position:fixed;top:58px;left:24px;font:italic 18px "Cormorant Garamond",serif;color:var(--cream);opacity:.9;max-width:360px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--navy);font:italic 26px "Cormorant Garamond",serif;transition:opacity .6s}
+  @media (max-width:760px){
+    header{padding:12px 16px} header h1{font-size:22px} .hint{left:16px;top:46px;font-size:16px;max-width:260px}
+    .views{bottom:10px;gap:4px;padding:6px} .views button{font-size:14px;padding:7px 9px} .views .sep{display:none}
+  }
+</style>
+</head>
+<body>
+<header><h1>The Romanian Express</h1><a href="index.html">← Back to the site</a></header>
+<div class="hint" id="hint">Drag to look around · scroll or pinch to zoom</div>
+<nav class="views" id="views">
+  <button data-view="outside" class="on">Outside</button>
+  <button data-view="loco">Locomotive</button>
+  <button data-view="c1">Carriage 1 · The Journey</button>
+  <button data-view="c2">Carriage 2 · The Carollers</button>
+  <button data-view="c3">Carriage 3 · Christmas Dinner</button>
+  <button data-view="table">A table</button>
+  <span class="sep"></span>
+  <button id="roof">Take the roof off</button>
+</nav>
+<div id="loading">Bringing the train in…</div>
+<video id="film" src="assets/train3d/journey.mp4" muted loop playsinline crossorigin="anonymous" style="display:none"></video>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#2a3a6e');
+scene.fog = new THREE.Fog('#2a3a6e', 40, 110);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.03, 400);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight('#b9c8ff', '#e8ecf5', 0.75));
+const moon = new THREE.DirectionalLight('#c8d4ff', 1.6); moon.position.set(-10, 20, 14); scene.add(moon);
+
+// the roof-off cut: a flat slice 2.3 m up (Blender z = three y)
+const roofCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 2.3);
+renderer.clippingPlanes = [];
+
+const film = document.getElementById('film');
+const filmTex = new THREE.VideoTexture(film); filmTex.flipY = false; filmTex.colorSpace = THREE.SRGBColorSpace;
+
+const V = {};   // camera presets, filled from the cameras saved in the Blender file
+const loader = new GLTFLoader();
+loader.load('assets/train3d/romanian-express-train.glb', (gltf) => {
+  const root = gltf.scene; scene.add(root); root.updateMatrixWorld(true);
+  root.traverse(o => {
+    if (o.isMesh) {
+      if (o.material.name.startsWith('Embroidery band')) { o.visible = false; return; }   // no diamond band on the sides
+      // plain red sides: no sign boards, gold bands or lines, no fairy lights
+      const nm = (o.name + ' ' + (o.parent ? o.parent.name : '')).replace(/_/g, ' ');
+      if (/THE ROMANIAN EXPRESS sign|sign board gold edge|gold band|gold line/.test(nm) || o.material.name.startsWith('Fairy lights') || o.material.name.startsWith('Sign board')) { o.visible = false; return; }
+      const m = o.material; m.envMapIntensity = m.metalness > 0.5 ? 0.8 : 0.15;
+      if (m.name.startsWith('Screen 1')) { m.emissiveMap = filmTex; m.needsUpdate = true; }
+      if (m.name.startsWith('Seat fabric – burgundy')) { m.color.set('#5a1220'); }
+      if (m.name.startsWith('Fairy lights') || m.name.startsWith('Lamp glow')) m.emissiveIntensity = 3;
+    }
+    if (o.name.startsWith('ceiling_lamp') && o.isMesh) {
+      const p = new THREE.Vector3(); o.getWorldPosition(p);
+      const l = new THREE.PointLight('#ffd49a', 1.6, 5, 1.6); l.position.copy(p).add(new THREE.Vector3(0, -0.2, 0)); scene.add(l);
+    }
+  });
+  const preset = (key, camName, dist, fov) => {
+    let c = root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(camName)); if (!c) return;
+    if (!c.isCamera) c.traverse(x => { if (x.isCamera) c = x; });
+    const pos = new THREE.Vector3(), dir = new THREE.Vector3();
+    c.getWorldPosition(pos); c.getWorldDirection(dir);
+    V[key] = { pos, target: pos.clone().add(dir.multiplyScalar(dist)), fov };
+  };
+  preset('outside', 'Cam outside', 26, 38);
+  preset('loco', 'Cam loco', 12, 40);
+  preset('c1', 'Cam carriage 1', 1.2, 70);
+  preset('c2', 'Cam carriage 2', 1.2, 70);
+  preset('c3', 'Cam carriage 3', 1.2, 70);
+  preset('table', 'Cam table', 1.25, 55);
+  const o = fit(V.outside, 'outside'); camera.position.copy(o.pos); controls.target.copy(o.target); camera.fov = o.fov; camera.updateProjectionMatrix();
+  const ld = document.getElementById('loading'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 700);
+  film.play().catch(() => {});
+}, undefined, (e) => { document.getElementById('loading').textContent = 'Sorry – the 3D train could not load.'; console.error(e); });
+
+// smooth move between views
+let anim = null;
+function fit(v, key) {
+  if (!['outside', 'loco', 'above'].includes(key)) return v;
+  const a = innerWidth / innerHeight, f = a < 1.6 ? Math.pow(1.6 / a, 0.85) : 1;
+  return { ...v, pos: v.target.clone().add(v.pos.clone().sub(v.target).multiplyScalar(f)) };
+}
+function go(key) {
+  const v = fit(V[key], key); if (!v) return;
+  anim = { t: 0, fromPos: camera.position.clone(), fromTgt: controls.target.clone(), fromFov: camera.fov, v };
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === key));
+  document.getElementById('hint').textContent = key === 'outside' || key === 'loco'
+    ? 'Drag to look around · scroll or pinch to zoom'
+    : 'Drag to look around the carriage · scroll to move closer';
+  film.play().catch(() => {});
+}
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+document.getElementById('roof').addEventListener('click', (e) => {
+  const on = renderer.clippingPlanes.length === 0;
+  renderer.clippingPlanes = on ? [roofCut] : [];
+  e.currentTarget.classList.toggle('on', on);
+  e.currentTarget.textContent = on ? 'Put the roof back' : 'Take the roof off';
+  if (on) { // a view from above so you can see inside
+    const v = { pos: new THREE.Vector3(4.5, 15, 13), target: new THREE.Vector3(6, 0, 0), fov: 40 };
+    V.above = v; go('above');
+  }
+});
+
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (anim) {
+    anim.t = Math.min(1, anim.t + dt / 1.4); const k = ease(anim.t);
+    camera.position.lerpVectors(anim.fromPos, anim.v.pos, k);
+    controls.target.lerpVectors(anim.fromTgt, anim.v.target, k);
+    camera.fov = anim.fromFov + (anim.v.fov - anim.fromFov) * k; camera.updateProjectionMatrix();
+    if (anim.t >= 1) anim = null;
+  }
+  controls.update(); renderer.render(scene, camera);
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>
